@@ -243,15 +243,25 @@ main {
     column-gap: 10px;
 }
 
+/* Cada foto és un bloc indivisible (inline-block + amplada 100%) i té la
+   seva pròpia capa de composició des del principi (translateZ / will-change).
+   Sense això, el zoom del hover fa que el navegador torni a repartir les
+   fotos entre columnes: la foto de sota es desplaça, el cursor en surt, el
+   zoom es desfà, torna al seu lloc... i entra en un bucle infinit. */
 .mosaic-columns .grid-item {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
     height: auto;
     break-inside: avoid;
     margin-bottom: 10px;
+    transform: translateZ(0);
 }
 
 .mosaic-columns #gallery .grid img {
     width: 100%;
     height: auto;
+    will-change: transform;
 }
 
 /* ---- modular: grid asimètric amb punts focals. El JS decideix per cada
