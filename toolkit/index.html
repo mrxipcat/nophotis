@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Photis ToolKit - Prepara les teves fotos per compartir-les</title>
+
+    <meta name="description" content="No Photis ToolKit (NPTK): aplicació per a macOS i Windows per reduir, retallar, signar, emmarcar i reanomenar fotos en lots, sense tocar els originals. Manual d'usuari.">
+    <meta name="author" content="No Photis">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.nophotis.com/toolkit/index.html">
+    <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="../img/favicon-16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="No Photis">
+    <meta property="og:title" content="No Photis ToolKit">
+    <meta property="og:description" content="Prepara les teves fotos per compartir-les, sense tocar mai els originals. Per a macOS i Windows.">
+    <meta property="og:image" content="https://www.nophotis.com/toolkit/img/06.jpg">
+    <meta property="og:url" content="https://www.nophotis.com/toolkit/index.html">
+    <meta property="og:locale" content="ca_ES">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="../style.css?v=20261230">
+    <style>
+        html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+        .tk-pagina {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 20px 60px;
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 48px;
+            line-height: 1.6;
+        }
+        .tk-pagina a { color: #fff; }
+        .tk-capcalera { grid-column: 1 / -1; }
+        .tk-capcalera h1 { font-size: 32px; font-weight: normal; letter-spacing: 1px; margin: 0 0 6px; }
+        .tk-capcalera p { font-size: 18px; color: #ccc; margin: 0; }
+
+        .tk-index {
+            position: sticky;
+            top: 20px;
+            align-self: start;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            font-family: Calibri, sans-serif;
+            font-size: 14px;
+        }
+        .tk-index summary { display: none; }
+        .tk-index ul { list-style: none; margin: 0 0 14px; padding: 0 0 0 12px; border-left: 1px solid #333; }
+        .tk-index a { display: block; padding: 3px 0; color: #aaa; text-decoration: none; }
+        .tk-index a:hover { color: #fff; }
+        .tk-index .tk-nav-part { color: #fff; font-weight: bold; letter-spacing: 1px; }
+
+        .tk-text { color: #ddd; }
+        .tk-text > :first-child + p { margin-top: 0; }
+        .tk-text h2 {
+            font-size: 24px;
+            font-weight: normal;
+            color: #fff;
+            border-bottom: 1px solid #444;
+            padding-bottom: 8px;
+            margin: 64px 0 20px;
+        }
+        .tk-text h3 { font-size: 19px; color: #fff; margin: 44px 0 10px; }
+        .tk-text h4 { font-size: 16px; color: #fff; margin: 30px 0 8px; }
+        .tk-text p, .tk-text ul, .tk-text ol { max-width: 720px; }
+        .tk-text li { margin-bottom: 6px; }
+        .tk-text strong { color: #fff; }
+        .tk-text code {
+            background-color: #222;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.9em;
+            overflow-wrap: anywhere;
+        }
+        .tk-ocult { position: absolute; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); }
+
+        .tk-taula { overflow-x: auto; margin: 18px 0; }
+        .tk-taula table { width: 100%; border-collapse: collapse; font-size: 15px; }
+        .tk-taula th { text-align: left; color: #999; font-size: 13px; font-weight: normal; }
+        .tk-taula th, .tk-taula td { padding: 9px 14px 9px 0; border-bottom: 1px solid #333; vertical-align: top; }
+
+        .tk-text figure { margin: 26px 0; }
+        .tk-text figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+        .tk-text figcaption { margin-top: 8px; font-size: 13px; color: #999; }
+
+        .tk-accions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+        .tk-accions a { border: 1px solid #fff; border-radius: 20px; padding: 8px 20px; text-decoration: none; }
+        .tk-accions a:first-child, .tk-accions a:hover { background-color: #fff; color: #000; }
+
+        @media (max-width: 800px) {
+            .tk-pagina { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+            .tk-index { position: static; max-height: none; border: 1px solid #333; border-radius: 10px; padding: 10px 16px; }
+            .tk-index summary { display: list-item; cursor: pointer; font-size: 15px; }
+            .tk-index[open] summary { margin-bottom: 10px; }
+            .tk-index a { padding: 6px 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="../index.html">
+            <img src="../img/NoPhotis.png" alt="No Photis"
+                 style="width:100px; margin-right:28px;">
+        </a>
+        <nav>
+            <div class="menu-group">
+                <a class="menu-group-title" href="../outdoor/index.html">PHOTO</a>
+            </div>
+            <div class="menu-group">
+                <a class="menu-group-title" href="../beauty/index.html">BEAUTY</a>
+            </div>
+            <div class="menu-group">
+                <a class="menu-group-title" href="../zoom/index.html">ZOOM</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tk-pagina">
+        <div class="tk-capcalera">
+            <h1>No Photis ToolKit</h1>
+            <p>Prepara les teves fotos per compartir-les, sense tocar mai els originals.</p>
+        </div>
+
+        <details class="tk-index" open>
+<summary>Índex</summary>
+<a class="tk-nav-part" href="#inici">Inici</a>
+<ul>
+<li><a href="#per-què-nptk">Per què NPTK</a></li>
+<li><a href="#què-pots-fer">Què pots fer</a></li>
+</ul>
+<a class="tk-nav-part" href="#descàrrega">Descàrrega</a>
+<ul>
+<li><a href="#macos">macOS</a></li>
+<li><a href="#windows">Windows</a></li>
+</ul>
+<a class="tk-nav-part" href="#manual-dusuari">Manual d'usuari</a>
+<ul>
+<li><a href="#primers-passos">Primers passos</a></li>
+<li><a href="#la-finestra">La finestra</a></li>
+<li><a href="#instagram-web-i-reset">Instagram, Web i Reset</a></li>
+</ul>
+<a class="tk-nav-part" href="#les-accions">Les accions</a>
+<ul>
+<li><a href="#convertir-raw-a-jpg">Convertir RAW a JPG</a></li>
+<li><a href="#reduir">Reduir</a></li>
+<li><a href="#reenquadrar">Reenquadrar</a></li>
+<li><a href="#convertir-a-srgb">Convertir a sRGB</a></li>
+<li><a href="#signar">Signar</a></li>
+<li><a href="#marca-daigua">Marca d'Aigua</a></li>
+<li><a href="#marc">Marc</a></li>
+<li><a href="#editar-exif">Editar EXIF</a></li>
+<li><a href="#renombrar">Renombrar</a></li>
+<li><a href="#text">Text</a></li>
+<li><a href="#full-de-contactes">Full de Contactes</a></li>
+</ul>
+<a class="tk-nav-part" href="#referència">Referència</a>
+<ul>
+<li><a href="#el-nom-dels-fitxers">El nom dels fitxers</a></li>
+<li><a href="#formats-admesos">Formats admesos</a></li>
+<li><a href="#dreceres-de-teclat">Dreceres de teclat</a></li>
+<li><a href="#exemples-pas-a-pas">Exemples pas a pas</a></li>
+<li><a href="#preguntes-freqüents">Preguntes freqüents</a></li>
+</ul>
+<a class="tk-nav-part" href="#si-vens-dafomonteines">Si vens d'AfomontEines</a>
+<ul>
+</ul>
+        </details>
+
+        <article class="tk-text">
+<h2 id="inici" class="tk-ocult">Inici</h2>
+<p>No Photis ToolKit (NPTK) és una aplicació per a macOS i Windows que fa, en lots, les feines repetitives de després d'editar: reduir, retallar, signar, posar un marc, corregir metadades, canviar noms o crear fulls de contacte.</p>
+<p>Tries les fotos, actives les accions que vols i veus com quedarà el resultat abans de crear cap fitxer. Després, un sol botó les processa totes.</p>
+<p class="tk-accions"><a href="#descàrrega">Descarrega l'aplicació</a> <a href="#manual-dusuari">Llegeix el manual</a></p>
+<figure>
+<a href="img/06.jpg" target="_blank" rel="noopener"><img src="img/06.jpg" width="1800" height="1126" alt="El resultat, a la vista abans de processar: una foto amb marc i logo."></a>
+<figcaption>El resultat, a la vista abans de processar: una foto amb marc i logo.</figcaption>
+</figure>
+<h3 id="per-què-nptk">Per què NPTK</h3>
+<ul>
+<li><strong>Els originals no es toquen.</strong> Cada resultat és un fitxer nou en una altra carpeta.</li>
+<li><strong>Ho veus abans de fer-ho.</strong> Alterna entre «Original» i «Resultat» amb un clic.</li>
+<li><strong>Tot d'una passada.</strong> Combina diverses accions i aplica-les a totes les fotos seleccionades.</li>
+<li><strong>Conserva les metadades.</strong> Autor, copyright, data i dades de càmera passen a la foto nova.</li>
+<li><strong>Admet RAW i HEIC.</strong> Es converteixen a JPG sense cap altre programa.</li>
+<li><strong>Ho recorda tot.</strong> Carpetes, accions i paràmetres et queden a punt per al pròxim dia.</li>
+</ul>
+<h3 id="què-pots-fer">Què pots fer</h3>
+<div class="tk-taula"><table>
+<thead><tr><th>Acció</th><th>Per a què serveix</th></tr></thead>
+<tbody>
+<tr><td><a href="#convertir-raw-a-jpg">Convertir RAW a JPG</a></td><td>Obtenir un JPG a partir de fitxers RAW o HEIC</td></tr>
+<tr><td><a href="#reduir">Reduir</a></td><td>Fer fotos més petites, en píxels o en pes</td></tr>
+<tr><td><a href="#reenquadrar">Reenquadrar</a></td><td>Retallar a 1x1, 4x5, 16x9… o fer un carrusel per a Instagram</td></tr>
+<tr><td><a href="#convertir-a-srgb">Convertir a sRGB</a></td><td>Que els colors es vegin bé a webs i xarxes</td></tr>
+<tr><td><a href="#signar">Signar</a></td><td>Estampar la teva signatura o logo</td></tr>
+<tr><td><a href="#marca-daigua">Marca d'Aigua</a></td><td>Protegir la foto amb un text o una imatge semitransparent</td></tr>
+<tr><td><a href="#marc">Marc</a></td><td>Posar la foto sobre un paspartú</td></tr>
+<tr><td><a href="#editar-exif">Editar EXIF</a></td><td>Corregir dates, autor, copyright i títol, o treure'n el GPS</td></tr>
+<tr><td><a href="#renombrar">Renombrar</a></td><td>Posar noms amb data, text i número</td></tr>
+<tr><td><a href="#text">Text</a></td><td>Escriure un peu de foto</td></tr>
+<tr><td><a href="#full-de-contactes">Full de Contactes</a></td><td>Crear un PDF amb totes les fotos en miniatura</td></tr>
+</tbody></table></div>
+<p>I dos botons, <strong>Instagram</strong> i <strong>Web</strong>, que ho deixen tot preparat amb un clic.</p>
+<h2 id="descàrrega">Descàrrega</h2>
+<div class="tk-taula"><table>
+<thead><tr><th>Sistema</th><th>Requisits</th><th>Descàrrega</th></tr></thead>
+<tbody>
+<tr><td>macOS</td><td>macOS 12 o posterior, Apple Silicon (M1 o posterior)</td><td><a href="https://github.com/mrxipcat/nophotis/releases/download/nptk-v1.3.2/NPTK-1.3.2-macOS-arm64.zip">NPTK 1.3.2 per a macOS</a></td></tr>
+<tr><td>Windows</td><td>Windows 10 o 11 de 64 bits</td><td><a href="https://github.com/mrxipcat/nophotis/releases/download/nptk-v1.3.2/NPTK-1.3.2-Windows-amd64.zip">NPTK 1.3.2 per a Windows</a></td></tr>
+</tbody></table></div>
+<p>No cal instal·lar res més: l'aplicació ja inclou tot el que necessita.</p>
+<h3 id="macos">macOS</h3>
+<ol>
+<li>Descomprimeix el zip i arrossega <strong>NPTK</strong> a la carpeta Aplicacions.</li>
+<li>Obre-la. El primer cop, macOS avisarà que no en pot verificar el desenvolupador.</li>
+<li>Ves a <strong>Configuració del Sistema &gt; Privacitat i seguretat</strong> i, a baix de tot, tria <strong>Obre igualment</strong>. En versions de macOS anteriors a la 15 també pots fer clic dret a l'app i triar <strong>Obre</strong>.</li>
+<li>Quan et demani permís per accedir a les carpetes de fotos, accepta'l.</li>
+</ol>
+<h3 id="windows">Windows</h3>
+<ol>
+<li>Descomprimeix el zip sencer. <strong>NPTK.exe</strong> necessita la resta de fitxers de la seva carpeta.</li>
+<li>Fes doble clic a <strong>NPTK.exe</strong>.</li>
+<li>Si surt l'avís blau de SmartScreen, tria <strong>Més informació &gt; Executa</strong>.</li>
+</ol>
+<p>Llicència d'ús gratuïta per gentilesa de l'Associació Fotogràfica Baix Montseny, <a href="https://www.afomont.com" target="_blank" rel="noopener">AFOMONT</a>.</p>
+<h2 id="manual-dusuari">Manual d'usuari</h2>
+<h3 id="primers-passos">Primers passos</h3>
+<ol>
+<li><strong>Obre una carpeta</strong> amb fotos, a l'arbre de l'esquerra o des de <strong>Fitxer &gt; Obre una carpeta…</strong></li>
+<li><strong>Selecciona les fotos</strong> que vols processar. «Seleccionar Tots» les agafa totes.</li>
+<li><strong>Activa les accions</strong> al panell de la dreta, clicant-ne el títol. Se'n despleguen els paràmetres.</li>
+<li><strong>Comprova-ho</strong> amb el botó «Resultat», a dalt.</li>
+<li><strong>Tria la carpeta de sortida</strong> amb «Tria o crea…». No pot ser la mateixa que la de les fotos.</li>
+<li><strong>Clica el botó verd</strong> «Processa … imatges».</li>
+</ol>
+<p>En acabar, l'app diu quantes imatges ha creat. Si alguna ha donat problemes, t'ensenya quina i per què. Mentre treballa pots aturar-la amb «Cancel·la»; les que ja ha creat es conserven.</p>
+<p>Si el botó està apagat, el missatge de sobre explica què falta.</p>
+<h3 id="la-finestra">La finestra</h3>
+<figure>
+<a href="img/01.jpg" target="_blank" rel="noopener"><img src="img/01.jpg" width="1800" height="1429" alt="La finestra principal: 1. Imatges, 2. Visor i 3. Accions." loading="lazy"></a>
+<figcaption>La finestra principal: 1. Imatges, 2. Visor i 3. Accions.</figcaption>
+</figure>
+<p><strong>1. Imatges (esquerra).</strong> A dalt, l'arbre de carpetes; a sota, les fotos de la carpeta triada. Per seleccionar-ne unes quantes, fes servir Majúscules o Cmd (Ctrl a Windows) mentre cliques.</p>
+<p><strong>2. Visor (centre).</strong> Mostra la foto actual.</p>
+<ul>
+<li>«Original | Resultat» alterna entre la foto tal com és i com quedaria.</li>
+<li>Doble clic: passa de la foto ajustada a la finestra a la mida real, i al revés.</li>
+<li>Cmd/Ctrl + roda del ratolí: zoom.</li>
+</ul>
+<p><strong>3. Accions (dreta).</strong> A dalt, els botons «Instagram», «Web» i «Reset»; al mig, les accions; a baix, la carpeta de sortida i el botó de processar.</p>
+<p>Els valors numèrics es canvien amb la barra o escrivint-los al camp del costat.</p>
+<h4 id="marques-a-la-llista-de-fotos">Marques a la llista de fotos</h4>
+<div class="tk-taula"><table>
+<thead><tr><th>Marca</th><th>Significat</th></tr></thead>
+<tbody>
+<tr><td><code>[F]</code></td><td>La foto té un retall ajustat a mà</td></tr>
+<tr><td><code>[S]</code></td><td>La foto té la signatura ajustada a mà o canviada de costat</td></tr>
+<tr><td><code>[FS]</code></td><td>Totes dues coses</td></tr>
+</tbody></table></div>
+<p>Aquests ajustos foto per foto <strong>es perden en tancar l'app</strong>: processa les fotos abans.</p>
+<h3 id="instagram-web-i-reset">Instagram, Web i Reset</h3>
+<div class="tk-taula"><table>
+<thead><tr><th>Botó</th><th>Què prepara</th></tr></thead>
+<tbody>
+<tr><td><strong>Instagram</strong></td><td>Retall 4x5 i 1080 × 1350 px</td></tr>
+<tr><td><strong>Web</strong></td><td>Costat llarg de 1620 px, 512 KB com a màxim i prefix <code>AAAAMM_</code> al nom. No retalla</td></tr>
+<tr><td><strong>Reset</strong></td><td>Desactiva totes les accions i torna els paràmetres als valors per defecte</td></tr>
+</tbody></table></div>
+<ul>
+<li>«Instagram» i «Web» també converteixen a sRGB i eliminen el GPS i els números de sèrie.</li>
+<li>Desactiven Marc i Full de Contactes. Signar queda com el tinguessis.</li>
+<li>Si els tornes a clicar, desactiven el que havien activat.</li>
+<li>«Reset» també oblida els fitxers de signatura, marc i marca d'aigua, i els ajustos fets a mà (abans t'ho pregunta). La carpeta de sortida no canvia.</li>
+</ul>
+<h4 id="valors-per-defecte">Valors per defecte</h4>
+<p>Són els de la primera vegada que obres l'app i els que hi torna a posar «Reset».</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Acció</th><th>Valors</th></tr></thead>
+<tbody>
+<tr><td>Reduir</td><td>Factor 2. Costat llarg: 1620 px. Pes màxim: desactivat (512 KB)</td></tr>
+<tr><td>Reenquadrar</td><td>1x1, centrat i màxim de gran</td></tr>
+<tr><td>Signar</td><td>Posició automàtica, mida 1/14, inverteix per sota del 50 %</td></tr>
+<tr><td>Marca d'Aigua</td><td>Text, centrada, transparència del 70 %</td></tr>
+<tr><td>Marc</td><td>80 %</td></tr>
+<tr><td>Renombrar</td><td>Prefix <code>AAAAMM_</code>, amb les lletres finals</td></tr>
+<tr><td>Text</td><td>Text lliure, a l'esquerra, Arial, 2 %, blanc</td></tr>
+<tr><td>Full de Contactes</td><td>5 columnes, 3 files, cel·les de 500 px</td></tr>
+</tbody></table></div>
+<h2 id="les-accions">Les accions</h2>
+<p>Les accions es poden combinar i s'apliquen sempre en l'ordre en què surten aquí. L'excepció és el Full de Contactes, que va sol.</p>
+<h3 id="convertir-raw-a-jpg">Convertir RAW a JPG</h3>
+<p>Els fitxers RAW es converteixen sempre a JPG: no cal activar res. L'avís «Convertir RAW a JPG» surt quan n'hi ha algun de seleccionat.</p>
+<ul>
+<li>Fa servir el balanç de blancs de la càmera.</li>
+<li>Si vas fer la foto en blanc i negre, el JPG també hi queda.</li>
+<li>Si només vols convertir RAW, HEIC, PNG o TIFF, deixa totes les accions desactivades i clica «Converteix … imatges a JPG». Tots els fitxers seleccionats han de ser d'un format diferent del JPG.</li>
+</ul>
+<h3 id="reduir">Reduir</h3>
+<p>Fa la foto més petita, en píxels o en pes.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Paràmetre</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td><strong>Segons: Factor de reducció</strong></td><td>Divideix l'amplada i l'alçada. 2 = la meitat; 1 = mateixa mida. D'1 a 10</td></tr>
+<tr><td><strong>Segons: Costat llarg</strong></td><td>Limita el costat més llarg als píxels que indiquis</td></tr>
+<tr><td><strong>Pes màxim</strong></td><td>Baixa la qualitat del JPG només el que calgui per no passar d'aquest pes, en KB</td></tr>
+</tbody></table></div>
+<ul>
+<li>Amb «Costat llarg», les fotos que ja són més petites no s'amplien.</li>
+<li>La mida es compta un cop retallada la foto. Si també hi ha Marc, la mida final és la del marc.</li>
+<li>Si el pes no es pot aconseguir sense perdre massa qualitat, l'app avisa. Redueix-ne també la mida.</li>
+<li>La vista «Resultat» no mostra l'efecte del pes màxim.</li>
+</ul>
+<h3 id="reenquadrar">Reenquadrar</h3>
+<p>Retalla la foto a unes altres proporcions.</p>
+<p><strong>Formats:</strong> 1x1, 2x3, 3x2, 3x4, 4x3, 4x5, 5x4, 5x7, 7x5, 9x16, 16x9 i Carrusel 4x5. Els que porten una càmera dibuixada són els d'Instagram: 4x5 per a publicacions i 9x16 per a històries.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Posició</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td><strong>Centrat i màxim de gran</strong></td><td>Aprofita tant de foto com pot, des del centre</td></tr>
+<tr><td><strong>Manual</strong></td><td>Tries tu quina part es conserva, foto per foto</td></tr>
+</tbody></table></div>
+<p>Per ajustar-lo a mà, posa la vista «Original», arrossega el requadre per moure'l i estira'n una cantonada per canviar-ne la mida. Les fotos que no toquis queden centrades.</p>
+<figure>
+<a href="img/02.jpg" target="_blank" rel="noopener"><img src="img/02.jpg" width="1800" height="1431" alt="Vista «Original» amb el requadre de retall 4x5." loading="lazy"></a>
+<figcaption>Vista «Original» amb el requadre de retall 4x5.</figcaption>
+</figure>
+<h4 id="carrusel-4x5">Carrusel 4x5</h4>
+<p>Parteix una foto apaïsada o panoràmica en 2 a 20 quadres 4x5 que continuen de l'un a l'altre, per publicar-los com a carrusel a Instagram. Crea un fitxer per quadre, acabats en <code>_1</code>, <code>_2</code>, <code>_3</code>…</p>
+<ul>
+<li>Centrat, tria el nombre de quadres que més aprofita la foto.</li>
+<li>En manual, en estirar una cantonada el requadre salta d'un nombre de quadres a un altre.</li>
+<li>No es pot combinar amb Marc.</li>
+</ul>
+<figure>
+<a href="img/03.jpg" target="_blank" rel="noopener"><img src="img/03.jpg" width="1800" height="953" alt="Carrusel 4x5: la foto partida en tres quadres." loading="lazy"></a>
+<figcaption>Carrusel 4x5: la foto partida en tres quadres.</figcaption>
+</figure>
+<h3 id="convertir-a-srgb">Convertir a sRGB</h3>
+<p>Adapta els colors de fotos en Adobe RGB, Display P3 i altres perfils a l'espai que fan servir webs i xarxes. Activa-ho si, en pujar-les, les teves fotos es veuen apagades. No té paràmetres.</p>
+<h3 id="signar">Signar</h3>
+<p>Estampa la teva signatura o logo a la foto.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Paràmetre</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td><strong>Signatura</strong></td><td>El fitxer: PNG, SVG, PSD, JPG, TIFF o WebP</td></tr>
+<tr><td><strong>Posició</strong></td><td>Automàtica, esquerra, centre, dreta (sempre a baix) o manual</td></tr>
+<tr><td><strong>Mida</strong></td><td>Relació amb la foto: 1/14 vol dir una catorzena part. Com més petit el número, més gran la signatura</td></tr>
+<tr><td><strong>Inverteix per sota de</strong></td><td>Inverteix els colors de la signatura si la zona és més fosca que aquest valor. 0 % = mai</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Automàtica</strong> tria la cantonada inferior, esquerra o dreta, amb el fons més net. Si no t'agrada la d'una foto concreta, canvia-la amb «Esquerra» o «Dreta» a la vista «Resultat».</li>
+<li><strong>Manual</strong> permet arrossegar la signatura i estirar-ne una cantonada, a la vista «Resultat». Només canvia en aquella foto; «Aplica-la a totes» la fa servir a la resta.</li>
+</ul>
+<p><strong>Consell:</strong> fes servir un SVG o un PNG de fons transparent. Un SVG no perd qualitat a cap mida.</p>
+<figure>
+<a href="img/04.jpg" target="_blank" rel="noopener"><img src="img/04.jpg" width="1800" height="1131" alt="Un logo signat a la cantonada dreta, invertit perquè el fons és fosc." loading="lazy"></a>
+<figcaption>Un logo signat a la cantonada dreta, invertit perquè el fons és fosc.</figcaption>
+</figure>
+<h4 id="crear-la-teva-signatura-el-vectoritzador">Crear la teva signatura: el vectoritzador</h4>
+<p>No tens la signatura en fitxer? «Vectoritza una imatge…», dins de Signar, la crea a partir d'una foto o un escaneig.</p>
+<ol>
+<li><strong>Signa</strong> en un paper blanc amb retolador o bolígraf negre, i fes-ne una foto ben il·luminada i amb bona resolució.</li>
+<li><strong>Obre-la</strong> amb «Obre una imatge…». La brillantor i el contrast s'ajusten sols.</li>
+<li><strong>Ajusta el requadre</strong> al voltant de la signatura, si no l'ha trobat bé. Arrossegant fora en dibuixes un de nou. «Gira» la posa dreta.</li>
+<li><strong>Retoca</strong> «Brillantor» i «Contrast» fins que només es vegi el traç. El resultat s'actualitza a l'instant.</li>
+<li><strong>Desa-la</strong> amb «Desa l'SVG i fes-lo servir…». Queda triada a Signar.</li>
+</ol>
+<ul>
+<li>«Monocrom» deixa tota la tinta en negre. Desactiva'l si és un logo en color.</li>
+<li>«Desa un PNG…» desa la imatge amb fons transparent, sense vectoritzar. Prova-ho si el resultat vectorial no et convenç.</li>
+</ul>
+<figure>
+<a href="img/05.jpg" target="_blank" rel="noopener"><img src="img/05.jpg" width="1800" height="1069" alt="El vectoritzador: la foto a l&#x27;esquerra i el resultat a la dreta." loading="lazy"></a>
+<figcaption>El vectoritzador: la foto a l'esquerra i el resultat a la dreta.</figcaption>
+</figure>
+<h3 id="marca-daigua">Marca d'Aigua</h3>
+<p>Posa un text o una imatge semitransparent a sobre de la foto.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Paràmetre</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td><strong>Tipus</strong></td><td>«Text», inclinat 45 graus i blanc amb la vora fosca, o «Imatge»</td></tr>
+<tr><td><strong>Posició</strong></td><td>«Centrada», una de gran; o «Distribuïda», còpies petites per tota la foto</td></tr>
+<tr><td><strong>Transparència</strong></td><td>De 0 % (opaca) a 95 % (gairebé invisible)</td></tr>
+</tbody></table></div>
+<p>En un carrusel, la marca centrada surt a cada quadre. La marca d'aigua no tapa el marc.</p>
+<h3 id="marc">Marc</h3>
+<p>Col·loca la foto, centrada, sobre una imatge de fons o paspartú.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Paràmetre</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td><strong>Imatge base</strong></td><td>La imatge del marc: JPG, PNG, TIFF, WebP o BMP</td></tr>
+<tr><td><strong>Percentatge de la foto</strong></td><td>100 % = tan gran com hi càpiga. Un valor inferior deixa més marc a la vista</td></tr>
+</tbody></table></div>
+<p><strong>La mida final és la de la imatge base.</strong> Si vols fotos grans, fes servir una base gran. Les fotos més petites que el marc no s'amplien.</p>
+<figure>
+<a href="img/06.jpg" target="_blank" rel="noopener"><img src="img/06.jpg" width="1800" height="1126" alt="Una foto en un marc quadrat, al 85 %." loading="lazy"></a>
+<figcaption>Una foto en un marc quadrat, al 85 %.</figcaption>
+</figure>
+<h3 id="editar-exif">Editar EXIF</h3>
+<p>Canvia les metadades de les fotos noves.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Paràmetre</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td><strong>Data i hora: Desplaça hores</strong></td><td>Suma o resta hores. 1,5 = 1 h 30 min; negatiu per endarrerir</td></tr>
+<tr><td><strong>Data i hora: Estableix</strong></td><td>Posa la mateixa data i hora a totes</td></tr>
+<tr><td><strong>Copyright, Autor, Títol</strong></td><td>Escriu el camp. Marcat i buit, l'esborra</td></tr>
+<tr><td><strong>Data del fitxer = data de captura</strong></td><td>Fa coincidir la data del fitxer amb la de la foto</td></tr>
+<tr><td><strong>Eliminar tags d'IA generativa</strong></td><td>Treu la indicació que s'ha fet servir IA generativa</td></tr>
+<tr><td><strong>Eliminar referència al programari</strong></td><td>Esborra el nom dels programes i l'historial d'edició</td></tr>
+<tr><td><strong>Eliminar GPS i números de sèrie</strong></td><td>Esborra el lloc, els números de sèrie i les notes del fabricant</td></tr>
+</tbody></table></div>
+<ul>
+<li>«Desplaça hores» és ideal si la càmera portava l'hora d'un altre país.</li>
+<li>Si només edites l'EXIF d'un JPG, la imatge no es recomprimeix: no perd gens de qualitat.</li>
+<li><strong>Cada vegada que obres l'app, aquesta acció comença desactivada</strong>, per no canviar metadades sense voler. Els textos es conserven.</li>
+</ul>
+<h4 id="veure-les-dades-duna-foto">Veure les dades d'una foto</h4>
+<p>Cmd/Ctrl + I obre la finestra «Dades EXIF»: data, càmera, objectiu, exposició, autor, GPS… Es pot deixar oberta mentre passes fotos. També indica si el fitxer declara que s'hi ha fet servir IA generativa. Que no ho digui no vol dir que no se n'hagi fet servir: només llegeix el que el fitxer declara.</p>
+<h3 id="renombrar">Renombrar</h3>
+<p>Canvia el nom dels fitxers nous. A sota sempre se'n veu un exemple.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Opció</th><th>Exemple amb <code>DSC01234</code></th></tr></thead>
+<tbody>
+<tr><td><strong>Afegir prefix AAAAMM_</strong></td><td><code>202610_DSC01234.jpg</code></td></tr>
+<tr><td><strong>Afegir prefix AAAAMMDD_</strong></td><td><code>20261025_DSC01234.jpg</code></td></tr>
+<tr><td><strong>Afegir prefix amb data i hora</strong></td><td><code>20261025_113614_DSC01234.jpg</code></td></tr>
+<tr><td><strong>Text i número</strong></td><td><code>Afomont_001.jpg</code></td></tr>
+<tr><td><strong>Data, text i número</strong></td><td><code>20261025_Afomont_001.jpg</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>La data és la de captura, amb els canvis d'Editar EXIF si n'hi ha.</li>
+<li>Els números segueixen l'ordre de la llista. «Comença pel» en tria el primer.</li>
+<li>«Mantenir les lletres finals» conserva les <a href="#el-nom-dels-fitxers">lletres de les accions</a>.</li>
+</ul>
+<h3 id="text">Text</h3>
+<p>Escriu un peu a la foto, o al marc si n'hi ha.</p>
+<ul>
+<li><strong>Què s'hi escriu:</strong> «Text lliure», «Títol EXIF», «Copyright EXIF», «Autor EXIF», «Data i hora de la foto» i «Nom del fitxer». Si en marques més d'una, surten totes, en aquest ordre.</li>
+<li><strong>Com es veu:</strong> posició (esquerra, centre o dreta), lletra, mida i color.</li>
+</ul>
+<p>La mida és un percentatge de la imatge, de manera que queda igual a qualsevol resolució. Si el text no hi cap, passa a una altra línia. Si la foto no té alguna de les dades marcades, se la salta. En un carrusel, el text només surt al primer quadre.</p>
+<h3 id="full-de-contactes">Full de Contactes</h3>
+<p>Crea un PDF amb totes les fotos seleccionades en miniatura.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Paràmetre</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td><strong>Títol</strong></td><td>Capçalera de cada full. Buit, agafa el títol EXIF de la primera foto</td></tr>
+<tr><td><strong>Columnes</strong></td><td>Fotos per fila</td></tr>
+<tr><td><strong>Files</strong></td><td>Files per pàgina</td></tr>
+<tr><td><strong>Mida de la cel·la</strong></td><td>Espai de cada foto, en píxels. Més píxels, més detall i un PDF més gran</td></tr>
+</tbody></table></div>
+<ul>
+<li>Sota cada foto surten els 3 darrers caràcters del nom del fitxer.</li>
+<li>Al peu del full hi ha el copyright i l'autor de l'EXIF de la primera foto.</li>
+<li>El fitxer es diu <code>FullContactes_&lt;carpeta&gt;.pdf</code>.</li>
+<li>Mentre és actiu, la resta d'accions queden inhabilitades.</li>
+</ul>
+<figure>
+<a href="img/07.jpg" target="_blank" rel="noopener"><img src="img/07.jpg" width="1800" height="843" alt="Un full de contactes de 5 columnes i 3 files." loading="lazy"></a>
+<figcaption>Un full de contactes de 5 columnes i 3 files.</figcaption>
+</figure>
+<h2 id="referència">Referència</h2>
+<h3 id="el-nom-dels-fitxers">El nom dels fitxers</h3>
+<p>El nom nou és l'original més una lletra per cada acció aplicada. Per exemple, <code>DSC01234RS.jpg</code> és una foto reduïda i signada.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Lletra</th><th>Acció</th><th>Lletra</th><th>Acció</th></tr></thead>
+<tbody>
+<tr><td><code>R</code></td><td>Reduir</td><td><code>A</code></td><td>Marca d'Aigua</td></tr>
+<tr><td><code>F</code></td><td>Reenquadrar</td><td><code>M</code></td><td>Marc</td></tr>
+<tr><td><code>C</code></td><td>Convertir a sRGB</td><td><code>T</code></td><td>Text</td></tr>
+<tr><td><code>S</code></td><td>Signar</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Si ja hi ha un resultat amb el mateix nom, «Sobreescriu» el substitueix. Desactivat, en crea un altre acabat en <code>-2</code>, <code>-3</code>… Les fotos originals no se sobreescriuen mai.</p>
+<h3 id="formats-admesos">Formats admesos</h3>
+<ul>
+<li><strong>Entrada:</strong> JPG, PNG, TIFF, WebP, BMP, GIF, HEIC/HEIF i RAW.</li>
+<li><strong>RAW:</strong> Sony (ARW, SRF, SR2), Canon (CR2, CR3, CRW), Nikon (NEF, NRW), Olympus (ORF), Fujifilm (RAF), Panasonic (RW2), Pentax (PEF) i DNG.</li>
+<li><strong>Sortida:</strong> JPG, o PDF en el cas del Full de Contactes.</li>
+</ul>
+<h3 id="dreceres-de-teclat">Dreceres de teclat</h3>
+<p>A Windows, fes servir Ctrl en lloc de Cmd i Alt en lloc d'Opció.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Drecera</th><th>Què fa</th></tr></thead>
+<tbody>
+<tr><td>Fletxes</td><td>Foto anterior o següent</td></tr>
+<tr><td>Cmd + O</td><td>Obre una carpeta</td></tr>
+<tr><td>Cmd + R</td><td>Alterna original i resultat</td></tr>
+<tr><td>Cmd + I</td><td>Dades EXIF</td></tr>
+<tr><td>Cmd + <code>+</code> / Cmd + <code>-</code></td><td>Amplia / redueix</td></tr>
+<tr><td>Cmd + 0</td><td>Ajusta a la finestra</td></tr>
+<tr><td>Cmd + 1</td><td>Mida real (100 %)</td></tr>
+<tr><td>Cmd + Opció + 1</td><td>Mostra o amaga el navegador</td></tr>
+<tr><td>Cmd + Opció + 2</td><td>Mostra o amaga les accions</td></tr>
+<tr><td>F5</td><td>Actualitza la carpeta</td></tr>
+</tbody></table></div>
+<p>Amb diverses fotos seleccionades, les fletxes només passen per aquestes. Mentre escrius en un camp, les fletxes hi mouen el cursor; prem Retorn per tornar a les fotos.</p>
+<h3 id="exemples-pas-a-pas">Exemples pas a pas</h3>
+<p><strong>Publicar a Instagram amb signatura</strong></p>
+<ol>
+<li>Selecciona les fotos i clica «Instagram».</li>
+<li>Activa Signar i tria la teva signatura.</li>
+<li>A Reenquadrar, posa la posició «Manual» si vols ajustar algun retall.</li>
+<li>Tria la carpeta de sortida i processa.</li>
+</ol>
+<p><strong>Enviar una selecció a un client o model</strong></p>
+<ol>
+<li>Selecciona les fotos i activa Full de Contactes.</li>
+<li>Escriu-hi el títol de la sessió.</li>
+<li>Clica «Crear Full de Contactes» i envia el PDF.</li>
+</ol>
+<p><strong>Corregir l'hora d'un viatge</strong></p>
+<ol>
+<li>Selecciona les fotos i activa Editar EXIF.</li>
+<li>A «Data i hora», tria «Desplaça hores» i indica la diferència.</li>
+<li>Processa. Les còpies a la carpeta de sortida tenen l'hora corregida.</li>
+</ol>
+<h3 id="preguntes-freqüents">Preguntes freqüents</h3>
+<p><strong>Puc fer malbé les meves fotos?</strong><br>
+No. L'app sempre crea fitxers nous en una altra carpeta.</p>
+<p><strong>Per què el botó de processar està apagat?</strong><br>
+Falta alguna cosa: una acció, una foto seleccionada, un fitxer de signatura o la carpeta de sortida. El missatge de sobre del botó diu quina.</p>
+<p><strong>Per què no puc activar Marc?</strong><br>
+Perquè tens triat el format Carrusel a Reenquadrar, o actiu el Full de Contactes.</p>
+<p><strong>He ajustat els retalls a mà i avui no hi són.</strong><br>
+Els ajustos foto per foto només duren fins que tanques l'app.</p>
+<p><strong>La foto amb marc ha quedat petita.</strong><br>
+La mida final és la de la imatge base. Tria'n una de més resolució.</p>
+<p><strong>La signatura surt en negatiu.</strong><br>
+La zona és fosca i s'ha invertit perquè es vegi. Posa «Inverteix per sota de» a 0 % per evitar-ho.</p>
+<h2 id="si-vens-dafomonteines">Si vens d'AfomontEines</h2>
+<p>NPTK recull les funcions de les <a href="https://eines.afomont.com" target="_blank" rel="noopener">Eines Fotogràfiques</a> i del Vectoritzador de Signatures en una sola finestra.</p>
+<div class="tk-taula"><table>
+<thead><tr><th>Abans</th><th>Ara</th></tr></thead>
+<tbody>
+<tr><td>SIGNAR</td><td>Signar. Hi ha també posició manual</td></tr>
+<tr><td>FULL CONTACTES</td><td>Full de Contactes, en PDF</td></tr>
+<tr><td>MARC BASE</td><td>Marc. El fitxer nou acaba en <code>M</code>, en lloc del prefix <code>B</code></td></tr>
+<tr><td>METADADES</td><td>Editar EXIF. <strong>Ja no modifica els originals</strong>: crea còpies</td></tr>
+<tr><td>RAW &gt; JPG</td><td>Automàtic. Per canviar la mida, Reduir</td></tr>
+<tr><td>Vectoritzador de Signatures</td><td>Dins de Signar, «Vectoritza una imatge…»</td></tr>
+</tbody></table></div>
+<p><strong>Novetats:</strong> vista prèvia del resultat, diverses accions d'una passada, Reenquadrar i carrusels, Marca d'Aigua, Text, Renombrar, Convertir a sRGB i els botons Instagram i Web.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy;2027 No Photis. All rights reserved. Contact via Instagram <a href="https://www.instagram.com/no.photis" target="_blank">@no.photis</a>.</p>
+        <div class="footer-links">
+            <a href="index.html" aria-current="page" class="footer-info-link">ToolKit</a>
+            <a href="../about.html" target="_blank" rel="noopener" class="footer-info-link">About / Privacy</a>
+        </div>
+    </footer>
+
+    <script>
+        // Al mòbil, l'índex comença plegat i es plega en triar una secció
+        (function () {
+            var index = document.querySelector('.tk-index');
+            var estret = window.matchMedia('(max-width: 800px)');
+            function ajusta() { index.open = !estret.matches; }
+            ajusta();
+            estret.addEventListener('change', ajusta);
+            index.addEventListener('click', function (e) {
+                if (estret.matches && e.target.closest('a')) index.open = false;
+            });
+        })();
+    </script>
+</body>
+</html>

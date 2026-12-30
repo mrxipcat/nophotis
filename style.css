@@ -461,6 +461,12 @@ footer a:hover {
     color: #fff;
 }
 
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 .footer-info-link {
     white-space: nowrap;
     border: 1px solid #555;
