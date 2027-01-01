@@ -178,7 +178,7 @@
 <p>Tries les fotos, actives les accions que vols i veus com quedarà el resultat abans de crear cap fitxer. Després, un sol botó les processa totes.</p>
 <p class="tk-accions"><a href="#descàrrega">Descarrega l'aplicació</a> <a href="#manual-dusuari">Llegeix el manual</a></p>
 <figure>
-<a href="img/06.jpg" target="_blank" rel="noopener"><img src="img/06.jpg" width="1800" height="1126" alt="El resultat, a la vista abans de processar: una foto amb marc i logo."></a>
+<a href="img/06.jpg" target="_blank" rel="noopener"><img src="img/06.jpg" width="1800" height="1021" alt="El resultat, a la vista abans de processar: una foto amb marc i logo."></a>
 <figcaption>El resultat, a la vista abans de processar: una foto amb marc i logo.</figcaption>
 </figure>
 <h3 id="per-què-nptk">Per què NPTK</h3>
@@ -211,8 +211,8 @@
 <div class="tk-taula"><table>
 <thead><tr><th>Sistema</th><th>Requisits</th><th>Descàrrega</th></tr></thead>
 <tbody>
-<tr><td>macOS</td><td>macOS 12 o posterior, Apple Silicon (M1 o posterior)</td><td><a href="https://github.com/mrxipcat/nophotis/releases/download/nptk-v1.3.2/NPTK-1.3.2-macOS-arm64.zip">NPTK 1.3.2 per a macOS</a></td></tr>
-<tr><td>Windows</td><td>Windows 10 o 11 de 64 bits</td><td><a href="https://github.com/mrxipcat/nophotis/releases/download/nptk-v1.3.2/NPTK-1.3.2-Windows-amd64.zip">NPTK 1.3.2 per a Windows</a></td></tr>
+<tr><td>macOS</td><td>macOS 12 o posterior, Apple Silicon (M1 o posterior)</td><td><a href="https://github.com/mrxipcat/nophotis/releases/download/nptk-v1.3.3/NPTK-1.3.3-macOS-arm64.zip">NPTK 1.3.3 per a macOS</a></td></tr>
+<tr><td>Windows</td><td>Windows 10 o 11 de 64 bits</td><td><a href="https://github.com/mrxipcat/nophotis/releases/download/nptk-v1.3.3/NPTK-1.3.3-Windows-amd64.zip">NPTK 1.3.3 per a Windows</a></td></tr>
 </tbody></table></div>
 <p>No cal instal·lar res més: l'aplicació ja inclou tot el que necessita.</p>
 <h3 id="macos">macOS</h3>
@@ -290,7 +290,7 @@
 <tr><td>Marc</td><td>80 %</td></tr>
 <tr><td>Renombrar</td><td>Prefix <code>AAAAMM_</code>, amb les lletres finals</td></tr>
 <tr><td>Text</td><td>Text lliure, a l'esquerra, Arial, 2 %, blanc</td></tr>
-<tr><td>Full de Contactes</td><td>5 columnes, 3 files, cel·les de 500 px</td></tr>
+<tr><td>Full de Contactes</td><td>8 columnes, 5 files, cel·les de 500 px, fons blanc</td></tr>
 </tbody></table></div>
 <h2 id="les-accions">Les accions</h2>
 <p>Les accions es poden combinar i s'apliquen sempre en l'ordre en què surten aquí. L'excepció és el Full de Contactes, que va sol.</p>
@@ -327,7 +327,7 @@
 </tbody></table></div>
 <p>Per ajustar-lo a mà, posa la vista «Original», arrossega el requadre per moure'l i estira'n una cantonada per canviar-ne la mida. Les fotos que no toquis queden centrades.</p>
 <figure>
-<a href="img/02.jpg" target="_blank" rel="noopener"><img src="img/02.jpg" width="1800" height="1431" alt="Vista «Original» amb el requadre de retall 4x5." loading="lazy"></a>
+<a href="img/02.jpg" target="_blank" rel="noopener"><img src="img/02.jpg" width="1800" height="1020" alt="Vista «Original» amb el requadre de retall 4x5." loading="lazy"></a>
 <figcaption>Vista «Original» amb el requadre de retall 4x5.</figcaption>
 </figure>
 <h4 id="carrusel-4x5">Carrusel 4x5</h4>
@@ -403,8 +403,21 @@
 </tbody></table></div>
 <p><strong>La mida final és la de la imatge base.</strong> Si vols fotos grans, fes servir una base gran. Les fotos més petites que el marc no s'amplien.</p>
 <figure>
-<a href="img/06.jpg" target="_blank" rel="noopener"><img src="img/06.jpg" width="1800" height="1126" alt="Una foto en un marc quadrat, al 85 %." loading="lazy"></a>
-<figcaption>Una foto en un marc quadrat, al 85 %.</figcaption>
+<a href="img/06.jpg" target="_blank" rel="noopener"><img src="img/06.jpg" width="1800" height="1021" alt="Una foto en un marc quadrat, al 80 %." loading="lazy"></a>
+<figcaption>Una foto en un marc quadrat, al 80 %.</figcaption>
+</figure>
+<h4 id="crear-una-base-nova">Crear una base nova</h4>
+<p>No tens cap imatge base? «Crea una base nova…», dins de Marc, en fa una de llisa o amb un degradat.</p>
+<ol>
+<li><strong>Tria el format</strong> amb els mateixos botons que a Reenquadrar.</li>
+<li><strong>Indica la resolució.</strong> Mou la barra, que canvia el costat llarg, o escriu l'amplada o l'alçada; l'altre costat es calcula sol. Al costat de la barra veus els megapíxels que en resulten. El màxim és de 12.000 px per costat.</li>
+<li><strong>Tria el fons</strong>: llis, o un degradat vertical, horitzontal, diagonal o radial (del centre a les cantonades).</li>
+<li><strong>Tria el color</strong>: un dels habituals o, amb l'última mostra, qualsevol altre. Un degradat en té dos, l'inicial i el final; «Intercanvia els colors» n'inverteix el sentit.</li>
+<li><strong>Desa-la</strong> amb «Desa la base i fes-la servir…». És un PNG i queda triada a Marc.</li>
+</ol>
+<figure>
+<a href="img/06b.jpg" target="_blank" rel="noopener"><img src="img/06b.jpg" width="1636" height="1402" alt="Una base nova de 16x9, amb un degradat vertical del daurat al gris." loading="lazy"></a>
+<figcaption>Una base nova de 16x9, amb un degradat vertical del daurat al gris.</figcaption>
 </figure>
 <h3 id="editar-exif">Editar EXIF</h3>
 <p>Canvia les metadades de les fotos noves.</p>
@@ -455,18 +468,20 @@
 <thead><tr><th>Paràmetre</th><th>Què fa</th></tr></thead>
 <tbody>
 <tr><td><strong>Títol</strong></td><td>Capçalera de cada full. Buit, agafa el títol EXIF de la primera foto</td></tr>
+<tr><td><strong>Copyright</strong></td><td>Peu de cada full. Hi surt el copyright i l'autor EXIF de la primera foto, i el pots canviar. Si l'esborres, s'hi torna a posar</td></tr>
+<tr><td><strong>Fons</strong></td><td>Blanc o negre: clica la caixa del color</td></tr>
 <tr><td><strong>Columnes</strong></td><td>Fotos per fila</td></tr>
 <tr><td><strong>Files</strong></td><td>Files per pàgina</td></tr>
 <tr><td><strong>Mida de la cel·la</strong></td><td>Espai de cada foto, en píxels. Més píxels, més detall i un PDF més gran</td></tr>
 </tbody></table></div>
 <ul>
 <li>Sota cada foto surten els 3 darrers caràcters del nom del fitxer.</li>
-<li>Al peu del full hi ha el copyright i l'autor de l'EXIF de la primera foto.</li>
+<li>El títol i el copyright que escrius valen per a totes les fotos fins que els canvies o tanques l'app.</li>
 <li>El fitxer es diu <code>FullContactes_&lt;carpeta&gt;.pdf</code>.</li>
 <li>Mentre és actiu, la resta d'accions queden inhabilitades.</li>
 </ul>
 <figure>
-<a href="img/07.jpg" target="_blank" rel="noopener"><img src="img/07.jpg" width="1800" height="843" alt="Un full de contactes de 5 columnes i 3 files." loading="lazy"></a>
+<a href="img/07.jpg" target="_blank" rel="noopener"><img src="img/07.jpg" width="1800" height="1147" alt="Un full de contactes de 5 columnes i 3 files." loading="lazy"></a>
 <figcaption>Un full de contactes de 5 columnes i 3 files.</figcaption>
 </figure>
 <h2 id="referència">Referència</h2>
@@ -534,7 +549,7 @@ Perquè tens triat el format Carrusel a Reenquadrar, o actiu el Full de Contacte
 <p><strong>He ajustat els retalls a mà i avui no hi són.</strong><br>
 Els ajustos foto per foto només duren fins que tanques l'app.</p>
 <p><strong>La foto amb marc ha quedat petita.</strong><br>
-La mida final és la de la imatge base. Tria'n una de més resolució.</p>
+La mida final és la de la imatge base. Tria'n una de més resolució, o crea-la amb «Crea una base nova…».</p>
 <p><strong>La signatura surt en negatiu.</strong><br>
 La zona és fosca i s'ha invertit perquè es vegi. Posa «Inverteix per sota de» a 0 % per evitar-ho.</p>
 <h2 id="si-vens-dafomonteines">Si vens d'AfomontEines</h2>
